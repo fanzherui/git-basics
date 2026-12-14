@@ -1,0 +1,50 @@
+name: Quartz 建置與發布
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: quartz-community/action@v1
+        id: quartz
+        with:
+          quartz-version: "5.5.0"
+          directory: content
+          upload-pages-artifact: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+      - name: 上傳 PR 預覽 HTML
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: quartz-preview
+          path: ${{ steps.quartz.outputs.output }}
+          if-no-files-found: error
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

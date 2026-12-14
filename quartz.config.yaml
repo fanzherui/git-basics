@@ -1,0 +1,4 @@
+extends: default
+configuration:
+  pageTitle: 網工班學習歷程
+  locale: zh-TW
