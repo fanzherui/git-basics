@@ -15,3 +15,4 @@ tags:
 ## Git 與版本控制
 
 - [[posts/git-basics|Git 使用指令概念]]說明如何暫存變更、建立本機提交，以及推送到 GitHub。
+- [[posts/git-branches|Git 分支入門]]示範如何在分支上修改文章，並透過 Pull Request 審查。
