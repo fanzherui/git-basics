@@ -11,7 +11,19 @@ permissions:
   contents: read
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: 安裝文章檢查工具
+        run: python3 -m pip install -r scripts/requirements.txt
+      - name: 驗證檢查規則
+        run: python3 scripts/test_content.py -v
+      - name: 檢查公開筆記
+        run: python3 scripts/check_content.py
+
   build:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
